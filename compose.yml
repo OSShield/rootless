@@ -1,0 +1,36 @@
+services:
+  redis:
+    image: cr.osshield.eu/rootless/redis:latest
+    build:
+      context: redis/
+      dockerfile: Dockerfile
+      args:
+        SOURCE_VERSION: alpine
+        UID: 1000
+        GID: 1000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - redis-data:/data
+
+  valkey:
+    image: cr.osshield.eu/rootless/valkey:latest
+    build:
+      context: valkey/
+      dockerfile: Dockerfile
+      args:
+        SOURCE_VERSION: alpine
+        UID: 1000
+        GID: 1000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - valkey-data:/data
+
+volumes:
+  redis-data:
+  valkey-data:
